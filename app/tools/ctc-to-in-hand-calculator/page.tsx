@@ -4,13 +4,42 @@ import { SiteChrome } from "../../components/SiteChrome";
 import { FaqAccordion } from "../../components/FaqAccordion";
 import { CtcInHandCalculator } from "../../components/CtcInHandCalculator";
 
-const TITLE = "CTC to In-Hand Salary Calculator — Free & Instant";
+const TITLE = "CTC to In-Hand Salary Calculator (Free): Take-Home & Breakup";
 const DESCRIPTION =
-  "Free CTC to in-hand salary calculator. See your monthly take-home from ₹15,000 to ₹14 lakh+ CTC, with a full breakdown of PF, tax, and deductions.";
+  "Free CTC to in-hand salary calculator for India (new tax regime). See monthly take-home after PF, tax and PT, plus a CTC to in-hand chart from ₹3L to ₹30L.";
 const SITE_URL = "https://www.meagle360.com";
 
+// Approximate in-hand figures with the calculator's defaults (Basic 40% of CTC,
+// HRA 50% of Basic, PF 12% of Basic, gratuity 4.81% of Basic, New Regime with
+// the ₹75,000 standard deduction and Section 87A rebate, PT ₹200/month).
+const MONTHLY_CHART: [string, string][] = [
+  ["₹15,000", "₹13,000 – 13,300"],
+  ["₹18,000", "₹15,700 – 15,950"],
+  ["₹20,000", "₹17,450 – 17,700"],
+  ["₹25,000", "₹21,900 – 22,150"],
+  ["₹30,000", "₹26,300 – 26,550"],
+  ["₹40,000", "₹35,150 – 35,400"],
+  ["₹50,000", "₹44,000 – 44,250"],
+];
+
+const ANNUAL_CHART: [string, string, string][] = [
+  ["₹3,00,000", "₹21,900", "₹2,63,000"],
+  ["₹4,00,000", "₹29,300", "₹3,51,500"],
+  ["₹5,00,000", "₹36,700", "₹4,40,000"],
+  ["₹6,00,000", "₹44,000", "₹5,28,500"],
+  ["₹7,00,000", "₹51,400", "₹6,17,000"],
+  ["₹8,00,000", "₹58,800", "₹7,05,500"],
+  ["₹9,00,000", "₹66,200", "₹7,94,000"],
+  ["₹10,00,000", "₹73,500", "₹8,82,500"],
+  ["₹12,00,000", "₹88,300", "₹10,59,500"],
+  ["₹15,00,000", "₹1,03,600", "₹12,43,000"],
+  ["₹20,00,000", "₹1,33,600", "₹16,03,000"],
+  ["₹25,00,000", "₹1,61,200", "₹19,35,000"],
+  ["₹30,00,000", "₹1,86,600", "₹22,39,000"],
+];
+
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: "/tools/ctc-to-in-hand-calculator",
@@ -106,10 +135,6 @@ const USE_CASES = [
 
 const FAQS = [
   {
-    q: "How do I calculate in-hand salary from CTC?",
-    a: "Subtract employer contributions (PF, gratuity, insurance) from your CTC to get gross salary, divide by 12 for the monthly figure, then subtract employee deductions like PF, professional tax, and TDS to get your in-hand salary.",
-  },
-  {
     q: "Why is my in-hand salary so much lower than my CTC?",
     a: "Because CTC includes components like employer PF contribution, gratuity, and insurance that are never paid out as monthly cash — only your actual gross salary minus deductions reaches your bank account.",
   },
@@ -152,6 +177,18 @@ const FAQS = [
   {
     q: "How do I calculate CTC from in-hand salary?",
     a: "Working backward from a target in-hand salary to CTC means adding back employee deductions to get gross salary, then adding employer-side contributions (employer PF, gratuity provisioning) to arrive at CTC. This is less precise than the forward calculation since it depends on assumptions about salary structure, and exact figures vary by company.",
+  },
+  {
+    q: "What is the ₹12.75 lakh zero tax figure I keep seeing?",
+    a: "Under the New Tax Regime, taxable income up to ₹12 lakh is fully offset by the Section 87A rebate. Adding the ₹75,000 standard deduction, a gross salary of about ₹12.75 lakh pays no income tax. With a 40% Basic structure, that corresponds to a CTC of roughly ₹13.6-13.7 lakh. Just above it, tax applies to the full taxable amount, so in-hand drops from about 88% of CTC to about 83-84%.",
+  },
+  {
+    q: "Does gratuity always count toward CTC?",
+    a: "No, it depends on company policy. Some companies include gratuity provisioning in the CTC on the offer letter and others don't, which is one reason the same CTC can mean different in-hand amounts at different companies.",
+  },
+  {
+    q: "How do bonuses or variable pay affect in-hand salary?",
+    a: "If a bonus is part of your annual CTC, it is usually paid and taxed in the month it is paid out, not spread evenly. Your in-hand salary in a bonus month will look different from other months even though the annual figures match.",
   },
 ];
 
@@ -274,8 +311,9 @@ export default function CtcToInHandCalculatorPage() {
             ))}
           </div>
           <p style={{ textAlign: "center", color: "var(--text-2)", fontSize: 16, maxWidth: 760, margin: "40px auto 0" }}>
-            This is why a ₹9,00,000 CTC often results in roughly ₹54,000/month in-hand, not ₹75,000
-            (₹9L ÷ 12) as many people initially assume. For the full formula and a worked example, see our{" "}
+            This is why a ₹9,00,000 CTC works out to roughly ₹66,000/month in-hand with a standard
+            structure, not ₹75,000 (₹9L ÷ 12) as many people initially assume. For a plain-language
+            explanation with a worked example, see our{" "}
             <a href="/blog/ctc-vs-in-hand-salary">CTC vs In-Hand Salary guide</a>. Employers setting pay for
             their own team can read how to{" "}
             <a href="/blog/salary-structure-for-small-companies">design a salary structure for a small company</a>.
@@ -284,6 +322,55 @@ export default function CtcToInHandCalculatorPage() {
       </section>
 
       <section className="section section-alt">
+        <div className="container" style={{ maxWidth: 760 }}>
+          <div className="section-head" style={{ textAlign: "center", marginBottom: 32, marginLeft: "auto", marginRight: "auto" }}>
+            <span className="eyebrow" style={{ justifyContent: "center" }}>Quick Reference</span>
+            <h2>CTC to In-Hand Salary Chart</h2>
+            <p>
+              Approximate take-home with the calculator&apos;s default structure (Basic 40% of CTC, PF 12% of
+              Basic, gratuity included in CTC, New Tax Regime). Your payslip will differ if your company
+              structures salary differently, so enter your own CTC above for an exact breakup.
+            </p>
+          </div>
+          <div className="blog-content">
+            <h3>Monthly CTC to monthly in-hand</h3>
+            <p>No income tax applies at these levels. The range depends on whether your state charges Professional Tax.</p>
+            <div className="blog-table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Monthly CTC</th><th>Approx. monthly in-hand</th></tr>
+                </thead>
+                <tbody>
+                  {MONTHLY_CHART.map(([ctc, inHand]) => (
+                    <tr key={ctc}><td>{ctc}</td><td>{inHand}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h3>Annual CTC to in-hand salary</h3>
+            <div className="blog-table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Annual CTC</th><th>Approx. monthly in-hand</th><th>Approx. annual in-hand</th></tr>
+                </thead>
+                <tbody>
+                  {ANNUAL_CHART.map(([ctc, monthly, annual]) => (
+                    <tr key={ctc}><td>{ctc}</td><td>{monthly}</td><td>{annual}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              In-hand salary doesn&apos;t rise in a straight line with CTC. The Section 87A rebate keeps
+              in-hand at roughly 88% of CTC up to about ₹13.6-13.7 lakh CTC. Just above that, tax applies to
+              the full taxable amount and in-hand drops to roughly 83-84%, which is why someone at ₹13.5 lakh
+              can take home a higher share of their CTC than someone at ₹14 lakh.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <div className="section-head" style={{ textAlign: "center", marginBottom: 48, marginLeft: "auto", marginRight: "auto" }}>
             <span className="eyebrow" style={{ justifyContent: "center" }}>Who It's For</span>
@@ -310,10 +397,18 @@ export default function CtcToInHandCalculatorPage() {
             <h2>Formula Used</h2>
           </div>
           <div style={{ background: '#1e293b', color: '#fff', padding: '32px', borderRadius: '16px', fontFamily: 'monospace', fontSize: '16px', lineHeight: 1.8 }}>
-            Gross Monthly Salary = (Basic + HRA + Special Allowance) ÷ 12
+            Step 1: Gross Salary = CTC − Employer PF − Gratuity
             <br />
-            In-Hand Salary = Gross Monthly Salary − (Employee PF + Professional Tax + TDS)
+            Step 2: Taxable Income = Gross Salary − ₹75,000 standard deduction
+            <br />
+            Step 3: Tax = slab rates on Taxable Income, then the Section 87A rebate (nil tax up to ₹12 lakh)
+            <br />
+            Step 4: In-Hand Salary = Gross Salary − Employee PF − Tax − Professional Tax
           </div>
+          <p style={{ textAlign: "center", color: "var(--text-2)", marginTop: 24 }}>
+            Divide the annual in-hand figure by 12 for your monthly take-home. Want to see it as a salary slip?
+            Use the free <a href="/tools/payslip-generator">payslip generator</a>.
+          </p>
         </div>
       </section>
 

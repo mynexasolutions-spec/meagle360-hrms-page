@@ -10,6 +10,20 @@ const nextConfig = {
         destination: "/blog/best-hrms-software-india-2026",
         permanent: true,
       },
+      // Both HRIS posts competed for the same "HRIS systems" searches; the
+      // company-size guide was merged into the HRIS systems list.
+      {
+        source: "/blog/best-hris-for-small-midsize-large-business",
+        destination: "/blog/hris-systems-examples-list",
+        permanent: true,
+      },
+      // The CTC guide ranked for "calculator" searches but had no calculator;
+      // its reference tables now live on the calculator page itself.
+      {
+        source: "/blog/ctc-to-in-hand-salary-calculator-guide",
+        destination: "/tools/ctc-to-in-hand-calculator",
+        permanent: true,
+      },
     ];
   },
   images: {
