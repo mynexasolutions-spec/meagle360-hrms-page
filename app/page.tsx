@@ -11,6 +11,7 @@ import { Faq } from "./components/Faq";
 import { CtaBanner } from "./components/CtaBanner";
 import { FAQS } from "../lib/faq-data";
 import { COMPANY_POSTAL_ADDRESS_JSONLD } from "../lib/company";
+import { PRODUCT_LISTINGS } from "../lib/listings";
 
 const HOME_TITLE = "Meagle 360: HR Software, HRMS & Payroll for India";
 const HOME_DESCRIPTION =
@@ -65,6 +66,7 @@ const organizationJsonLd = {
         url: "https://nexa-solutions.in",
       },
       address: COMPANY_POSTAL_ADDRESS_JSONLD,
+      sameAs: PRODUCT_LISTINGS.map((l) => l.url),
       contactPoint: [
         {
           "@type": "ContactPoint",

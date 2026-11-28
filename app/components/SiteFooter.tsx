@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FEATURE_PAGES } from "../../lib/features-data";
 import { COMPANY_ADDRESS_LINES } from "../../lib/company";
+import { PRODUCT_LISTINGS } from "../../lib/listings";
 
 const FOOTER_COLUMNS = [
   {
@@ -85,6 +86,17 @@ export function SiteFooter() {
             <a href="https://nexa-solutions.in" target="_blank" rel="noopener noreferrer">
               Nexa Solutions
             </a>
+          </span>
+          <span className="footer-listings">
+            Find us on{" "}
+            {PRODUCT_LISTINGS.map((l, i) => (
+              <span key={l.name}>
+                {i > 0 && " · "}
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.name}
+                </a>
+              </span>
+            ))}
           </span>
         </div>
       </div>
