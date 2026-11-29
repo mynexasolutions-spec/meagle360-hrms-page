@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { triggerRipple } from "../lib/ripple";
+import { INDUSTRIES } from "../../lib/industries";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", id: "home" },
@@ -17,6 +18,11 @@ const TOOL_LINKS = [
   { href: "/tools/ctc-to-in-hand-calculator", label: "CTC to In-Hand Calculator" },
   { href: "/tools/gratuity-calculator", label: "Gratuity Calculator" },
   { href: "/tools/quotation-maker", label: "Quotation Maker" },
+];
+
+const INDUSTRY_LINKS = [
+  ...INDUSTRIES.map((i) => ({ href: `/industries/${i.slug}`, label: i.name })),
+  { href: "/industries", label: "All industries" },
 ];
 
 const RESOURCE_LINKS = [
@@ -46,17 +52,25 @@ export function SiteHeader({
   const isTools = pathname?.startsWith("/tools");
   const isResources = !!isBlog || pathname?.startsWith("/templates");
   const isFeatures = pathname?.startsWith("/features");
+  const isIndustries = pathname?.startsWith("/industries");
 
   const [toolsOpen, setToolsOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [industriesOpen, setIndustriesOpen] = useState(false);
 
   // Keep dropdown submenus from staying open when the mobile nav itself closes.
   useEffect(() => {
     if (!navOpen) {
       setToolsOpen(false);
       setResourcesOpen(false);
+      setIndustriesOpen(false);
     }
   }, [navOpen]);
+
+  function handleIndustryLinkClick() {
+    setIndustriesOpen(false);
+    onNavLinkClick();
+  }
 
   function handleToolLinkClick() {
     setToolsOpen(false);
@@ -103,6 +117,28 @@ export function SiteHeader({
           >
             Pricing
           </a>
+
+          <div className={`nav-item${industriesOpen ? " open" : ""}`}>
+            <button
+              type="button"
+              className={`nav-link${isIndustries ? " active" : ""}`}
+              onClick={() => setIndustriesOpen((o) => !o)}
+              aria-expanded={industriesOpen}
+              aria-haspopup="true"
+            >
+              Industries
+              <svg className="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div className="dropdown">
+              {INDUSTRY_LINKS.map((link) => (
+                <a key={link.href} href={link.href} onClick={handleIndustryLinkClick}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
 
           <div className={`nav-item${toolsOpen ? " open" : ""}`}>
             <button

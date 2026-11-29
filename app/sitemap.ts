@@ -3,6 +3,7 @@ import { getPublishedPosts, POSTS_PER_PAGE } from "../lib/posts";
 import { getAllJobs } from "../lib/jobs";
 import { FEATURE_PAGES } from "../lib/features-data";
 import { getPublishedHrTemplates } from "../lib/hr-templates";
+import { INDUSTRIES } from "../lib/industries";
 
 const BASE = "https://www.meagle360.com";
 
@@ -11,6 +12,7 @@ const BASE = "https://www.meagle360.com";
 const KEYWORD_UPDATE = new Date("2026-10-21");
 // Employee database page refocused back on "employee database software" on 24 Nov 2026.
 const EMPLOYEE_DB_UPDATE = new Date("2026-11-24");
+const INDUSTRIES_ADDED = new Date("2026-11-29");
 const KEYWORD_UPDATED_FEATURES = new Set([
   "employee-database-software",
   "payroll-software",
@@ -39,6 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/tools/gratuity-calculator`, lastModified: new Date("2026-11-29"), priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/tools/quotation-maker`, priority: 0.8, changeFrequency: "monthly" },
     { url: `${BASE}/templates`, priority: 0.8, changeFrequency: "weekly" },
+    { url: `${BASE}/industries`, lastModified: INDUSTRIES_ADDED, priority: 0.8, changeFrequency: "monthly" },
+    ...INDUSTRIES.map((i) => ({
+      url: `${BASE}/industries/${i.slug}`,
+      lastModified: INDUSTRIES_ADDED,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
   ];
 
   const posts = await getPublishedPosts();
