@@ -7674,3 +7674,50 @@ a.blog-page-link:hover {
     padding: 0 10px;
   }
 }
+
+/* Gratuity calculator hero */
+.gratuity-formula-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  text-align: left;
+}
+.gratuity-formula-card > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.gratuity-formula-card strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--text-1);
+  padding: 16px;
+  background: var(--primary-lightest);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+.gratuity-formula-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.gratuity-hero-side {
+  display: flex;
+}
+@media (max-width: 768px) {
+  /* The formula is repeated further down; keep the calculator near the top on phones. */
+  .gratuity-hero-side {
+    display: none !important;
+  }
+}

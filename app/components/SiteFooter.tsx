@@ -22,6 +22,7 @@ const FOOTER_COLUMNS = [
       { label: "Cloud HR Software", href: "/solutions/cloud-hr-software" },
       { label: "Payslip Generator", href: "/tools/payslip-generator" },
       { label: "CTC to In-Hand Calculator", href: "/tools/ctc-to-in-hand-calculator" },
+      { label: "Gratuity Calculator", href: "/tools/gratuity-calculator" },
       { label: "Quotation Maker", href: "/tools/quotation-maker" },
     ],
   },
